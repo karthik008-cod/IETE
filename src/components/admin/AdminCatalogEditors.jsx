@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Pencil, Trash2, Check, X, Download } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
 import ImagePickerField from './ImagePickerField';
+import MultiImagePickerField from './MultiImagePickerField';
 import { downloadTextFile } from '../../utils/cmsExport';
 
 const EMPTY_EVENT = {
@@ -13,6 +14,7 @@ const EMPTY_EVENT = {
   format: '',
   summary: '',
   festLinkedId: '',
+  images: [],
 };
 
 export function EventsAdmin() {
@@ -183,6 +185,13 @@ export function EventsAdmin() {
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
               className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg sm:col-span-2"
             />
+            <div className="sm:col-span-2">
+              <MultiImagePickerField
+                label="Event Posters & Recap Photos"
+                images={form.images || []}
+                onChange={(imgs) => setForm({ ...form, images: imgs })}
+              />
+            </div>
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -269,6 +278,7 @@ export function FestAdmin() {
     prizePool: '',
     tracksText: '',
     rulesText: '',
+    images: [],
   });
   const [registrations, setRegistrations] = useState(() => {
     try {
@@ -296,6 +306,7 @@ export function FestAdmin() {
       prizePool: '₹10,000',
       tracksText: 'Embedded & IoT, VLSI Design',
       rulesText: 'Carry valid college ID card.\nReport 15 mins before event start.',
+      images: [],
     });
   };
 
@@ -305,6 +316,7 @@ export function FestAdmin() {
       ...evt,
       tracksText: evt.tracks.join(', '),
       rulesText: evt.rules.join('\n'),
+      images: evt.images || [],
     });
   };
 
@@ -324,6 +336,7 @@ export function FestAdmin() {
       isfFee: Number(form.isfFee) || 0,
       standardFee: Number(form.standardFee) || 0,
       prizePool: form.prizePool,
+      images: form.images || [],
       tracks: form.tracksText
         .split(',')
         .map((s) => s.trim())
@@ -518,6 +531,13 @@ export function FestAdmin() {
               onChange={(e) => setForm({ ...form, rulesText: e.target.value })}
               className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg sm:col-span-2"
             />
+            <div className="sm:col-span-2">
+              <MultiImagePickerField
+                label="Fest Event Posters & Highlights"
+                images={form.images || []}
+                onChange={(imgs) => setForm({ ...form, images: imgs })}
+              />
+            </div>
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -639,6 +659,7 @@ export function MerchAdmin() {
     colorsText: 'Obsidian Charcoal, Royal Blue',
     sizesText: 'S, M, L, XL',
     image: '/images/merch-hoodie-black.jpg',
+    images: ['/images/merch-hoodie-black.jpg'],
     highlightsText: '',
   });
 
@@ -657,6 +678,7 @@ export function MerchAdmin() {
       colorsText: 'Carbon Black, Royal Cobalt',
       sizesText: 'S, M, L, XL, XXL',
       image: '/images/merch-hoodie-black.jpg',
+      images: ['/images/merch-hoodie-black.jpg'],
       highlightsText: 'Heavyweight combed cotton fleece\nOfficial CBIT IETE emblem',
     });
   };
@@ -667,12 +689,15 @@ export function MerchAdmin() {
       ...prod,
       colorsText: prod.colors.join(', '),
       sizesText: prod.sizes.join(', '),
+      images: prod.images?.length ? prod.images : prod.image ? [prod.image] : [],
       highlightsText: prod.highlights.join('\n'),
     });
   };
 
   const handleSave = (e) => {
     e.preventDefault();
+    const gallery =
+      form.images?.length > 0 ? form.images : [form.image || '/images/merch-hoodie-black.jpg'];
     const record = {
       id: form.id,
       title: form.title,
@@ -683,7 +708,8 @@ export function MerchAdmin() {
       reviews: Number(form.reviews) || 10,
       badge: form.badge,
       pickup: form.pickup,
-      image: form.image || '/images/merch-hoodie-black.jpg',
+      image: gallery[0],
+      images: gallery,
       colors: form.colorsText
         .split(',')
         .map((c) => c.trim())
@@ -797,10 +823,10 @@ export function MerchAdmin() {
               className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
             />
             <div className="sm:col-span-2">
-              <ImagePickerField
-                label="Product Photo"
-                value={form.image}
-                onChange={(url) => setForm({ ...form, image: url })}
+              <MultiImagePickerField
+                label="Product Gallery Photos (First image is Cover)"
+                images={form.images || []}
+                onChange={(imgs) => setForm({ ...form, images: imgs, image: imgs[0] || form.image })}
               />
             </div>
             <textarea

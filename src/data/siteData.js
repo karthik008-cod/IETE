@@ -120,6 +120,7 @@ export const PROJECT_WINGS = [
           'Synthesizable 32-bit RISC-V processor featuring forwarding unit, hazard stall logic, and UART memory-mapped debug monitor running at 100 MHz.',
         stack: ['Verilog HDL', 'Artix-7 FPGA', 'UART', 'Self-Checking TB'],
         teamSize: '4 Students',
+        images: ['/images/vlsi-semiconductor-clean.jpg', '/images/hero-electronics-lab.jpg'],
       },
       {
         id: 'vlsi-2',
@@ -171,6 +172,7 @@ export const PROJECT_WINGS = [
           'Solar-assisted STM32L0 + BME680 sensor nodes transmitting temperature, humidity, and VOC index across campus buildings to a central dashboard.',
         stack: ['STM32L0', 'LoRa 865 MHz', 'Solar MPPT', 'MQTT'],
         teamSize: '5 Students',
+        images: ['/images/iot-robotics-showcase.jpg', '/images/pcb-hardware-workshop.jpg'],
       },
       {
         id: 'iot-2',
@@ -396,6 +398,7 @@ export const EVENT_DIVISIONS = [
         summary:
           'Flagship CBIT technical buildathon spanning Smart Healthcare IoT, Edge AI, VLSI Accelerators, and Green Energy Systems.',
         festLinkedId: 'fest-aavishkar',
+        images: ['/images/iot-robotics-showcase.jpg', '/images/hero-electronics-lab.jpg'],
       },
       {
         id: 'hack-2',
@@ -434,6 +437,7 @@ export const EVENT_DIVISIONS = [
         summary:
           'From schematic capture and footprint verification to 2-layer copper pour routing, Gerber export, and hardware bring-up.',
         festLinkedId: 'fest-pcb-sprint',
+        images: ['/images/pcb-hardware-workshop.jpg', '/images/hero-electronics-lab.jpg'],
       },
       {
         id: 'ws-2',
@@ -560,6 +564,7 @@ export const FEST_EVENTS = [
     isfFee: 0,
     standardFee: 200,
     prizePool: '₹15,000 + Incubation Pods',
+    images: ['/images/iot-robotics-showcase.jpg', '/images/hero-electronics-lab.jpg'],
     tracks: [
       'Smart Campus & Sustainability IoT',
       'Biomedical & Assistive Electronics',
@@ -656,6 +661,7 @@ export const MERCH_PRODUCTS = [
     colors: ['Obsidian Charcoal', 'Midnight Navy', 'Crimson Edition'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     image: '/images/merch-hoodie-black.jpg',
+    images: ['/images/merch-hoodie-black.jpg', '/images/merch-varsity-jacket.jpg'],
     highlights: [
       'Ultra-soft 420 GSM combed cotton bio-washed brushed fleece',
       'High-density crimson & cobalt geometric circuit embroidery on chest',
@@ -676,6 +682,7 @@ export const MERCH_PRODUCTS = [
     colors: ['Deep Navy & Crimson', 'All-Black Stealth'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     image: '/images/merch-varsity-jacket.jpg',
+    images: ['/images/merch-varsity-jacket.jpg', '/images/merch-hoodie-black.jpg'],
     highlights: [
       'Structured cotton-fleece varsity body with matte snap-button closure',
       'Woven IETE crest chest patch and contrast striped rib-knit collar',
@@ -695,6 +702,7 @@ export const MERCH_PRODUCTS = [
     colors: ['IETE Royal Blue', 'Slate White', 'Jet Black'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     image: '/images/merch-tshirt-royal.jpg',
+    images: ['/images/merch-tshirt-royal.jpg', '/images/merch-tech-bundle.jpg'],
     highlights: [
       '220 GSM 100% ring-spun breathable cotton for all-day lab comfort',
       'Crisp minimalist microcontroller & RF wave chest print (crack-free DTF)',
@@ -714,6 +722,7 @@ export const MERCH_PRODUCTS = [
     colors: ['Navy & Matte Black'],
     sizes: ['One Size'],
     image: '/images/merch-tech-bundle.jpg',
+    images: ['/images/merch-tech-bundle.jpg', '/images/merch-tshirt-royal.jpg'],
     highlights: [
       'Heavy 12 oz canvas laptop & lab notebook tote bag',
       '500 ml double-wall matte black insulated coffee/chai tumbler',
@@ -733,6 +742,7 @@ export const MERCH_PRODUCTS = [
     colors: ['Carbon Black', 'Deep Crimson'],
     sizes: ['S', 'M', 'L', 'XL'],
     image: '/images/merch-hoodie-black.jpg',
+    images: ['/images/merch-hoodie-black.jpg', '/images/merch-varsity-jacket.jpg'],
     highlights: [
       'Drop-shoulder oversized streetwear silhouette in 400 GSM French terry',
       'Subtle IETE coordinate tag on sleeve hem & durable puff chest print',
@@ -751,6 +761,7 @@ export const MERCH_PRODUCTS = [
     colors: ['Royal Cobalt', 'Classic Navy'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     image: '/images/merch-tshirt-royal.jpg',
+    images: ['/images/merch-tshirt-royal.jpg', '/images/merch-tech-bundle.jpg'],
     highlights: [
       '240 GSM pique cotton knit collar polo worn at official IETE seminars',
       'Breathable side-slit cut with clean embroidered crest detail',
@@ -924,5 +935,32 @@ export const FACULTY_BOARD = [
     title: 'Department of ECE, CBIT Hyderabad',
     focus: 'Workshop Logistics, Student Research & Competition Supervision',
     badge: 'CO-ADVISOR',
+  },
+];
+
+export const CAMPUS_GALLERY = [
+  {
+    id: 'cg-1',
+    caption: 'ECE Instrumentation & Embedded Bench Collaboration',
+    category: 'Labs',
+    image: '/images/hero-electronics-lab.jpg',
+  },
+  {
+    id: 'cg-2',
+    caption: 'Hands-On Multi-Layer PCB Soldering & Verification',
+    category: 'Workshops',
+    image: '/images/pcb-hardware-workshop.jpg',
+  },
+  {
+    id: 'cg-3',
+    caption: 'Aavishkar Hardware & RF Prototype Expo',
+    category: 'Fest',
+    image: '/images/iot-robotics-showcase.jpg',
+  },
+  {
+    id: 'cg-4',
+    caption: 'Industry Expert Guest Colloquium at CBIT Auditorium',
+    category: 'Conferences',
+    image: '/images/campus-auditorium-seminar.jpg',
   },
 ];

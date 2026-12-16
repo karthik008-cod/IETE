@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Clock, CheckCircle2, Send, X } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
+import PhotoGalleryStrip from '../components/PhotoGalleryStrip';
 
 export default function WingDetailPage() {
   const { wingSlug } = useParams();
@@ -93,6 +94,9 @@ export default function WingDetailPage() {
                 </span>
               ))}
             </div>
+            {wing.images?.length > 1 && (
+              <PhotoGalleryStrip images={wing.images} title={wing.name} />
+            )}
           </div>
 
           <div className="space-y-6">
@@ -121,6 +125,7 @@ export default function WingDetailPage() {
                       </span>
                     ))}
                   </div>
+                  <PhotoGalleryStrip images={proj.images || []} title={proj.title} />
                 </article>
               ))}
             </div>

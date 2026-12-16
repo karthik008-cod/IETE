@@ -12,12 +12,14 @@ export default function MerchPage({ onAddToCart, onOpenCart }) {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [activeProduct, setActiveProduct] = useState(null);
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState('M');
   const [selectedColor, setSelectedColor] = useState('');
   const [addedToast, setAddedToast] = useState('');
 
   const openQuickView = (product) => {
     setActiveProduct(product);
+    setActivePhotoIdx(0);
     setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
     setSelectedColor(product.colors[0]);
   };
@@ -195,12 +197,38 @@ export default function MerchPage({ onAddToCart, onOpenCart }) {
             className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-12 modal-pop"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="md:col-span-5 bg-[#F7F8FA] flex items-center justify-center p-6">
-              <img
-                src={activeProduct.image}
-                alt={activeProduct.title}
-                className="w-full rounded-xl object-cover"
-              />
+            <div className="md:col-span-5 bg-[#F7F8FA] flex flex-col items-center justify-center p-6 gap-3">
+              {(() => {
+                const gallery = activeProduct.images?.length
+                  ? activeProduct.images
+                  : [activeProduct.image];
+                const shown = gallery[activePhotoIdx] || gallery[0];
+                return (
+                  <>
+                    <img
+                      src={shown}
+                      alt={activeProduct.title}
+                      className="w-full aspect-square rounded-xl object-cover"
+                    />
+                    {gallery.length > 1 && (
+                      <div className="flex gap-2 w-full overflow-x-auto pt-1">
+                        {gallery.map((src, idx) => (
+                          <button
+                            type="button"
+                            key={`${src.slice(0, 20)}-${idx}`}
+                            onClick={() => setActivePhotoIdx(idx)}
+                            className={`w-14 h-14 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
+                              idx === activePhotoIdx ? 'border-[#E77600]' : 'border-slate-200'
+                            }`}
+                          >
+                            <img src={src} alt="" className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
             <div className="md:col-span-7 p-7 relative space-y-4">

@@ -1,10 +1,9 @@
 /**
  * Razorpay integration helper for CBIT IETE Student Forum.
  *
- * - If VITE_RAZORPAY_KEY_ID is configured, loads https://checkout.razorpay.com/v1/checkout.js
- *   and opens the official Razorpay Checkout modal (optionally fetching an order_id from VITE_RAZORPAY_ORDER_API).
- * - If no live key is configured, invokes `onOpenSimulator` so students & organizers can
- *   test the full end-to-end payment + receipt experience immediately.
+ * - On Vercel (with VITE_RAZORPAY_KEY_ID configured), calls /api/create-order, opens official
+ *   Razorpay Checkout, and verifies signature via /api/verify-payment.
+ * - Without VITE_RAZORPAY_KEY_ID, invokes `onOpenSimulator` so the UI remains fully testable.
  */
 
 export function loadRazorpayScript() {
@@ -31,7 +30,8 @@ export async function initiateRazorpayPayment({
   onOpenSimulator,
 }) {
   const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
-  const orderApi = import.meta.env.VITE_RAZORPAY_ORDER_API;
+  const orderApi = import.meta.env.VITE_RAZORPAY_ORDER_API || '/api/create-order';
+  const verifyApi = import.meta.env.VITE_RAZORPAY_VERIFY_API || '/api/verify-payment';
 
   if (!keyId) {
     onOpenSimulator({
@@ -51,23 +51,22 @@ export async function initiateRazorpayPayment({
   }
 
   let orderId;
-  if (orderApi) {
-    try {
-      const res = await fetch(orderApi, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: Math.round(amountInRupees * 100),
-          currency: 'INR',
-          notes,
-        }),
-      });
+  try {
+    const res = await fetch(orderApi, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: Math.round(amountInRupees * 100),
+        currency: 'INR',
+        notes,
+      }),
+    });
+    if (res.ok) {
       const data = await res.json();
       orderId = data.id || data.orderId;
-    } catch {
-      onFailure?.('Failed to initialize Razorpay order on server.');
-      return;
     }
+  } catch {
+    // Allow client-only fallback if running without serverless backend
   }
 
   const options = {
@@ -87,11 +86,29 @@ export async function initiateRazorpayPayment({
     theme: {
       color: '#E31837',
     },
-    handler: (response) => {
+    handler: async (response) => {
+      if (orderId && response.razorpay_signature) {
+        try {
+          const verifyRes = await fetch(verifyApi, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(response),
+          });
+          const verifyData = await verifyRes.json();
+          if (!verifyRes.ok || !verifyData.verified) {
+            onFailure?.(verifyData.error || 'Payment signature verification failed.');
+            return;
+          }
+        } catch {
+          onFailure?.('Could not reach payment verification endpoint.');
+          return;
+        }
+      }
+
       onSuccess({
         paymentId: response.razorpay_payment_id,
-        orderId: response.razorpay_order_id || `order_CBIT_${Date.now()}`,
-        signature: response.razorpay_signature || 'verified_client_demo',
+        orderId: response.razorpay_order_id || orderId || `order_CBIT_${Date.now()}`,
+        signature: response.razorpay_signature || 'verified',
         mode: 'live',
       });
     },

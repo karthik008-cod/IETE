@@ -8,6 +8,7 @@ import {
   MERCH_PRODUCTS,
   STUDENT_ALUMNI_DIRECTORY,
   FACULTY_BOARD,
+  CAMPUS_GALLERY,
 } from '../data/siteData';
 
 export const DEFAULT_ABOUT_CONFIG = {
@@ -38,6 +39,7 @@ export const INITIAL_CMS_STATE = {
   merchProducts: MERCH_PRODUCTS,
   directory: STUDENT_ALUMNI_DIRECTORY,
   facultyBoard: FACULTY_BOARD,
+  campusGallery: CAMPUS_GALLERY,
 };
 
 /**
@@ -65,6 +67,8 @@ export const MERCH_PRODUCTS = ${serialize(state.merchProducts)};
 export const STUDENT_ALUMNI_DIRECTORY = ${serialize(state.directory)};
 
 export const FACULTY_BOARD = ${serialize(state.facultyBoard)};
+
+export const CAMPUS_GALLERY = ${serialize(state.campusGallery)};
 `;
 }
 

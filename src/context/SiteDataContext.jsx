@@ -13,6 +13,7 @@ function loadInitialState() {
     return {
       ...INITIAL_CMS_STATE,
       ...parsed,
+      campusGallery: parsed.campusGallery || INITIAL_CMS_STATE.campusGallery,
       aboutConfig: {
         ...INITIAL_CMS_STATE.aboutConfig,
         ...(parsed.aboutConfig || {}),

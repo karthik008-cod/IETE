@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Pencil, Trash2, X, Check } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
 import ImagePickerField from './ImagePickerField';
+import MultiImagePickerField from './MultiImagePickerField';
 
 export function WingsAdmin() {
   const { siteData, updateSection } = useSiteData();
@@ -36,6 +37,7 @@ export function WingsAdmin() {
     teamSize: '3 Students',
     summary: '',
     stackText: '',
+    images: [],
   });
 
   const openEditWing = (isNew = false) => {
@@ -80,7 +82,8 @@ export function WingsAdmin() {
       lead: wingForm.lead,
       lab: wingForm.lab,
       meetingTime: wingForm.meetingTime,
-      image: wingForm.image,
+      image: (wingForm.images && wingForm.images[0]) || wingForm.image,
+      images: wingForm.images?.length ? wingForm.images : [wingForm.image].filter(Boolean),
       overview: wingForm.overview,
       tools: wingForm.toolsText
         .split(',')
@@ -109,12 +112,13 @@ export function WingsAdmin() {
       teamSize: '3 Students',
       summary: '',
       stackText: 'Verilog, FPGA, Embedded C',
+      images: [],
     });
   };
 
   const openEditProject = (proj) => {
     setEditingProject(proj.id);
-    setProjForm({ ...proj, stackText: proj.stack.join(', ') });
+    setProjForm({ ...proj, stackText: proj.stack.join(', '), images: proj.images || [] });
   };
 
   const saveProject = (e) => {
@@ -126,6 +130,7 @@ export function WingsAdmin() {
       year: projForm.year,
       teamSize: projForm.teamSize,
       summary: projForm.summary,
+      images: projForm.images || [],
       stack: projForm.stackText
         .split(',')
         .map((s) => s.trim())
@@ -300,10 +305,18 @@ export function WingsAdmin() {
               className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg sm:col-span-2"
             />
             <div className="sm:col-span-2">
-              <ImagePickerField
-                label="Wing Banner Photo"
-                value={wingForm.image}
-                onChange={(url) => setWingForm({ ...wingForm, image: url })}
+              <MultiImagePickerField
+                label="Wing Banner & Lab Photos (First photo is Cover)"
+                images={
+                  wingForm.images?.length
+                    ? wingForm.images
+                    : wingForm.image
+                    ? [wingForm.image]
+                    : []
+                }
+                onChange={(imgs) =>
+                  setWingForm({ ...wingForm, images: imgs, image: imgs[0] || wingForm.image })
+                }
               />
             </div>
             <textarea
@@ -397,6 +410,13 @@ export function WingsAdmin() {
               onChange={(e) => setProjForm({ ...projForm, summary: e.target.value })}
               className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg sm:col-span-2"
             />
+            <div className="sm:col-span-2">
+              <MultiImagePickerField
+                label="Project Prototype & Lab Photos"
+                images={projForm.images || []}
+                onChange={(imgs) => setProjForm({ ...projForm, images: imgs })}
+              />
+            </div>
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -892,6 +912,9 @@ export function SiteSettingsAdmin() {
   const [about, setAbout] = useState(siteData.aboutConfig);
   const [stats, setStats] = useState(siteData.impactStats);
   const [slides, setSlides] = useState(siteData.heroSlides);
+  const [galleryUrls, setGalleryUrls] = useState(
+    (siteData.campusGallery || []).map((g) => g.image)
+  );
   const [savedNotice, setSavedNotice] = useState(false);
 
   const saveSettings = (e) => {
@@ -899,6 +922,15 @@ export function SiteSettingsAdmin() {
     updateSection('aboutConfig', about);
     updateSection('impactStats', stats);
     updateSection('heroSlides', slides);
+    updateSection(
+      'campusGallery',
+      galleryUrls.map((url, idx) => ({
+        id: siteData.campusGallery?.[idx]?.id || `cg-${Date.now()}-${idx}`,
+        caption: siteData.campusGallery?.[idx]?.caption || `CBIT IETE Moment ${idx + 1}`,
+        category: siteData.campusGallery?.[idx]?.category || 'Campus',
+        image: url,
+      }))
+    );
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
   };
@@ -1038,6 +1070,23 @@ export function SiteSettingsAdmin() {
             className="px-3.5 py-2 text-sm border border-slate-200 rounded-lg sm:col-span-2"
           />
         </div>
+      </div>
+
+      {/* Main Website Campus Gallery */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div>
+          <h3 className="font-display font-bold text-lg">
+            Main Website Photo Gallery (Campus Moments)
+          </h3>
+          <p className="text-xs text-slate-500">
+            Upload multiple event, lab, and seminar photos to display on the homepage gallery strip.
+          </p>
+        </div>
+        <MultiImagePickerField
+          label="Homepage Campus Photos"
+          images={galleryUrls}
+          onChange={setGalleryUrls}
+        />
       </div>
     </form>
   );

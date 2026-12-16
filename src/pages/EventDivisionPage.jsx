@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, MapPin, CheckCircle2, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
+import PhotoGalleryStrip from '../components/PhotoGalleryStrip';
 
 export default function EventDivisionPage() {
   const { divisionSlug } = useParams();
@@ -93,6 +94,7 @@ export default function EventDivisionPage() {
 
                 <h2 className="font-display font-bold text-xl text-[#1B1F27]">{evt.title}</h2>
                 <p className="text-sm text-slate-600 leading-relaxed">{evt.summary}</p>
+                <PhotoGalleryStrip images={evt.images || []} title={evt.title} />
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1.5">

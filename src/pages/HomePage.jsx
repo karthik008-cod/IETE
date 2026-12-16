@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Linkedin, Instagram } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
+import PhotoGalleryStrip from '../components/PhotoGalleryStrip';
 
 export default function HomePage() {
   const { siteData } = useSiteData();
@@ -13,6 +14,7 @@ export default function HomePage() {
     merchProducts,
     directory,
     aboutConfig,
+    campusGallery = [],
   } = siteData;
   const [active, setActive] = useState(0);
 
@@ -363,7 +365,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Minimal Merch Strip */}
+      {/* 6. Campus Moments Multi-Photo Gallery */}
+      {campusGallery.length > 0 && (
+        <section className="py-20 sm:py-24 bg-white border-b border-slate-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E31837] font-semibold mb-2">
+                  Life at CBIT IETE
+                </p>
+                <h2 className="font-display font-extrabold text-3xl text-[#1B1F27]">
+                  Campus Labs &amp; Event Moments
+                </h2>
+              </div>
+              <Link
+                to="/events"
+                className="text-sm font-semibold text-[#0028A8] hover:text-[#E31837] inline-flex items-center gap-1.5"
+              >
+                Explore Events <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <PhotoGalleryStrip
+              images={campusGallery.map((g) => g.image)}
+              title="CBIT IETE Campus Moments"
+            />
+          </div>
+        </section>
+      )}
+
+      {/* 7. Minimal Merch Strip */}
       <section className="py-20 sm:py-24 bg-[#F8F9FB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

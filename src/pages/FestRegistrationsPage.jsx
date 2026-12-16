@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import { initiateRazorpayPayment } from '../utils/razorpay';
+import PhotoGalleryStrip from '../components/PhotoGalleryStrip';
 
 export default function FestRegistrationsPage({ onOpenSimulator }) {
   const { siteData } = useSiteData();
@@ -203,6 +204,11 @@ export default function FestRegistrationsPage({ onOpenSimulator }) {
             <h2 className="font-display font-extrabold text-2xl text-[#1B1F27]">
               {selectedEvent.name}
             </h2>
+
+            <PhotoGalleryStrip
+              images={selectedEvent.images || []}
+              title={selectedEvent.name}
+            />
 
             <div className="grid sm:grid-cols-2 gap-4 text-xs text-slate-600 py-4 border-y border-slate-100">
               <div className="flex items-center gap-2">
